@@ -1,180 +1,96 @@
-import React, { useEffect, memo } from 'react';
-import { X, ShoppingCart, Trash2, Plus, Minus, ArrowRight, ShoppingBag } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { useCart, CartItem } from '../context/CartContext';
+import React, { memo, useEffect, useRef } from 'react';
+import { Minus, Plus, Trash2, X } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useCart, type CartItem } from '../context/CartContext';
+import { useT } from '../context/LanguageContext';
+import { FLAVOURS, packImage } from '../data/flavours';
 
-// Memoized individual cart item component
-const CartItemRow = memo(({
-    item,
-    onUpdateQuantity,
-    onRemove
-}: {
-    item: CartItem;
-    onUpdateQuantity: (id: string, size: any, delta: number) => void;
-    onRemove: (id: string, size: any) => void;
-}) => {
-    return (
-        <div className="flex gap-4 group transition-all duration-300 ease-in-out">
-            <div className="w-24 h-24 bg-white/5 rounded-2xl p-2 flex-shrink-0 border border-white/5 group-hover:border-brand-lime/30 transition-colors">
-                <img src={item.image} alt={item.productName} className="w-full h-full object-contain" />
-            </div>
-            <div className="flex-grow flex flex-col justify-between py-1">
-                <div>
-                    <div className="flex justify-between items-start mb-1">
-                        <h3 className="font-bold text-white font-grace text-xl">{item.productName}</h3>
-                        <button
-                            onClick={() => onRemove(item.productId, item.size)}
-                            className="text-gray-500 hover:text-red-500 transition-colors p-1"
-                        >
-                            <Trash2 size={16} />
-                        </button>
-                    </div>
-                    <p className="text-[11px] text-[#6F9578] font-bold uppercase tracking-[0.2em]">{item.size}</p>
-                </div>
+/** Saved carts keep old image addresses, so look the bottle up by product first. */
+const flavourOf = (item: CartItem) => FLAVOURS.find((f) => f.sku === item.productId);
 
-                <div className="flex justify-between items-center mt-2">
-                    <div className="flex items-center bg-white/5 rounded-lg p-1 border border-white/10">
-                        <button
-                            onClick={() => onUpdateQuantity(item.productId, item.size, -1)}
-                            className="w-7 h-7 flex items-center justify-center hover:bg-white/10 hover:text-white rounded-md transition-all text-gray-400"
-                        >
-                            <Minus size={14} />
-                        </button>
-                        <span className="w-8 text-center text-sm font-bold text-white">{item.quantity}</span>
-                        <button
-                            onClick={() => onUpdateQuantity(item.productId, item.size, 1)}
-                            className="w-7 h-7 flex items-center justify-center hover:bg-white/10 hover:text-white rounded-md transition-all text-gray-400"
-                        >
-                            <Plus size={14} />
-                        </button>
-                    </div>
-                    <div className="text-right">
-                        <p className="text-sm font-black text-white">LKR {(item.price * item.quantity).toLocaleString()}</p>
-                        <p className="text-[10px] text-gray-500">LKR {item.price.toLocaleString()} ea</p>
-                    </div>
-                </div>
-            </div>
+export const CartLine: React.FC<{ item: CartItem }> = ({ item }) => {
+  const { updateQuantity, removeFromCart } = useCart();
+  const { cart: t } = useT();
+  const flavour = flavourOf(item);
+  return (
+    <li className="cart-line">
+      <span className="cart-pic" style={{ background: flavour?.bg ?? 'var(--sun)' }}>
+        <img src={flavour ? packImage(flavour, item.size).src : item.image} alt="" />
+      </span>
+      <div className="cart-info">
+        <h3>{item.productName}</h3>
+        <p>{item.size}, LKR {item.price} {t.each}</p>
+        <div className="cart-qty">
+          <button type="button" onClick={() => updateQuantity(item.productId, item.size, -1)} aria-label={`${t.less}: ${item.productName}`}><Minus size={16} /></button>
+          <b>{item.quantity}</b>
+          <button type="button" onClick={() => updateQuantity(item.productId, item.size, 1)} aria-label={`${t.more}: ${item.productName}`}><Plus size={16} /></button>
+          <button type="button" className="cart-remove" onClick={() => removeFromCart(item.productId, item.size)} aria-label={`${t.remove}: ${item.productName}`}><Trash2 size={17} /></button>
         </div>
-    );
-});
-
-CartItemRow.displayName = 'CartItemRow';
+      </div>
+      <strong>LKR {(item.price * item.quantity).toLocaleString('en')}</strong>
+    </li>
+  );
+};
 
 const CartDrawer: React.FC = () => {
-    const { cart, removeFromCart, updateQuantity, totalPrice, isDrawerOpen, setIsDrawerOpen, totalItems } = useCart();
+  const { cart, totalPrice, totalItems, isDrawerOpen, setIsDrawerOpen } = useCart();
+  const { cart: t } = useT();
+  const navigate = useNavigate();
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-    // Lock body scroll when drawer is open
-    useEffect(() => {
-        if (isDrawerOpen) {
-            document.body.style.overflow = 'hidden';
-            // Prevent horizontal shift by using scrollbar-gutter if supported
-            document.body.style.scrollbarGutter = 'stable';
-        } else {
-            document.body.style.overflow = 'unset';
-            document.body.style.scrollbarGutter = 'auto';
-        }
-        return () => {
-            document.body.style.overflow = 'unset';
-            document.body.style.scrollbarGutter = 'auto';
-        };
-    }, [isDrawerOpen]);
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const before = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsDrawerOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      before?.focus?.();
+    };
+  }, [isDrawerOpen, setIsDrawerOpen]);
 
-    return (
-        <div
-            className={`fixed inset-0 z-[100] transition-all duration-300 ${isDrawerOpen ? 'visible' : 'invisible pointer-events-none'}`}
-        >
-            {/* Backdrop */}
-            <div
-                onClick={() => setIsDrawerOpen(false)}
-                className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${isDrawerOpen ? 'opacity-100' : 'opacity-0'}`}
-            />
+  const go = (to: string) => {
+    setIsDrawerOpen(false);
+    navigate(to);
+  };
 
-            {/* Drawer container */}
-            <div
-                className={`absolute right-0 top-0 h-dvh w-full max-w-md bg-[#050505] border-l border-white/10 shadow-2xl flex flex-col overflow-x-hidden transition-transform duration-300 ease-out ${isDrawerOpen ? 'translate-x-0' : 'translate-x-full'}`}
-            >
-                {/* Header */}
-                <div className="p-6 border-b border-white/10 flex items-center justify-between bg-[#050505] sticky top-0 z-10">
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 border border-white/20 bg-white/5 flex items-center justify-center">
-                            <ShoppingCart size={18} className="text-white/70" />
-                        </div>
-                        <div>
-                            <h2 className="text-3xl font-grace text-white leading-none">Your Cart</h2>
-                            <p className="text-[10px] text-white/50 uppercase tracking-[0.2em] font-bold mt-1">{totalItems} Items</p>
-                        </div>
-                    </div>
-                    <button
-                        onClick={() => setIsDrawerOpen(false)}
-                        className="p-2 hover:bg-white/5 rounded-full transition-colors text-gray-400 hover:text-white"
-                    >
-                        <X size={24} />
-                    </button>
-                </div>
+  return (
+    <div className={`cart ${isDrawerOpen ? 'cart-open' : ''}`} inert={!isDrawerOpen}>
+      <div className="cart-shade" onClick={() => setIsDrawerOpen(false)} />
+      <div className="cart-panel page" role="dialog" aria-modal="true" aria-label={t.title}>
+        <header>
+          <div>
+            <h2>{t.title}</h2>
+            {totalItems > 0 && <p>{t.items(totalItems)}</p>}
+          </div>
+          <button ref={closeRef} type="button" className="cart-close" onClick={() => setIsDrawerOpen(false)} aria-label={t.close}><X size={22} /></button>
+        </header>
 
-                {/* Cart Items */}
-                <div className="flex-grow overflow-y-auto p-6 space-y-6 custom-scrollbar">
-                    {cart.length > 0 ? (
-                        cart.map((item) => (
-                            <CartItemRow
-                                key={`${item.productId}-${item.size}`}
-                                item={item}
-                                onUpdateQuantity={updateQuantity}
-                                onRemove={removeFromCart}
-                            />
-                        ))
-                    ) : (
-                        <div
-                            className="h-full flex flex-col items-center justify-center text-center space-y-6 py-20 transition-opacity duration-300"
-                        >
-                            <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center animate-pulse">
-                                <ShoppingBag size={40} className="text-gray-600" />
-                            </div>
-                            <div>
-                                <h3 className="text-xl font-bold text-white mb-2">Cart is Empty</h3>
-                                <p className="text-gray-500 max-w-[200px] mx-auto text-sm">Looks like you haven't added any drinks yet.</p>
-                            </div>
-                            <button
-                                onClick={() => setIsDrawerOpen(false)}
-                                className="px-8 py-4 font-bold text-[11px] uppercase tracking-[0.2em] transition-all duration-300 bg-transparent text-white border border-white hover:bg-white hover:text-black"
-                            >
-                                Start Shopping
-                            </button>
-                        </div>
-                    )}
-                </div>
-
-                {/* Footer */}
-                {cart.length > 0 && (
-                    <div className="p-6 bg-white/[0.02] border-t border-white/10 space-y-4">
-                        <div className="space-y-2">
-                            <div className="flex justify-between text-gray-400 text-sm">
-                                <span>Subtotal</span>
-                                <span>LKR {totalPrice.toLocaleString()}</span>
-                            </div>
-                            <div className="flex justify-between text-gray-400 text-sm">
-                                <span>Delivery</span>
-                                <span className="text-white/50 text-[10px] font-bold uppercase tracking-[0.2em]">Calculated at next step</span>
-                            </div>
-                            <div className="flex justify-between items-center pt-2 border-t border-white/5">
-                                <span className="text-lg font-bold text-white uppercase tracking-tighter">Total Price</span>
-                                <span className="text-2xl font-grace text-white mt-1">LKR {totalPrice.toLocaleString()}</span>
-                            </div>
-                        </div>
-                        <Link to="/checkout" onClick={() => setIsDrawerOpen(false)}>
-                            <button className="w-full py-4 bg-[#6F9578] text-white hover:bg-[#597860] transition-all duration-300 font-bold text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-3">
-                                Proceed to Checkout
-                                <ArrowRight size={18} />
-                            </button>
-                        </Link>
-                        <p className="text-[10px] text-gray-500 text-center tracking-widest font-bold mt-4">
-                            Secure Checkout Powered by Sunstar
-                        </p>
-                    </div>
-                )}
-            </div>
-        </div>
-    );
+        {cart.length > 0 ? (
+          <>
+            <ul className="cart-list" data-lenis-prevent>
+              {cart.map((item) => <CartLine key={`${item.productId}-${item.size}`} item={item} />)}
+            </ul>
+            <footer>
+              <p className="cart-total"><span>{t.total}</span><strong>LKR {totalPrice.toLocaleString('en')}</strong></p>
+              <p>{t.delivery}</p>
+              <button type="button" className="btn btn-ink" onClick={() => go('/checkout')}>{t.checkout}</button>
+            </footer>
+          </>
+        ) : (
+          <div className="cart-empty">
+            <img src={FLAVOURS[0].bottle} alt="" />
+            <h3>{t.empty}</h3>
+            <p>{t.emptyText}</p>
+            <button type="button" className="btn btn-ink" onClick={() => go('/shop')}>{t.shop}</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 };
 
 export default memo(CartDrawer);
