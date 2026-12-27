@@ -1,16 +1,31 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Loader from './Loader';
+import { playIntro } from '../lib/intro';
 
-// Lazy load pages for performance
-const Home = React.lazy(() => import('../pages/Home'));
-const About = React.lazy(() => import('../pages/About'));
-const Contact = React.lazy(() => import('../pages/Contact'));
-const Shop = React.lazy(() => import('../pages/Shop'));
-const Checkout = React.lazy(() => import('../pages/Checkout'));
-const PrivacyPolicy = React.lazy(() => import('../pages/PrivacyPolicy'));
-const TermsOfService = React.lazy(() => import('../pages/TermsOfService'));
+type Load = () => Promise<{ default: React.ComponentType }>;
+const preloads: Record<string, Load> = {};
+
+/** A page that downloads on its own. Once downloaded it shows at once; plain React.lazy would still flash the loader. */
+const lazyPage = (path: string, load: Load) => {
+    let ready: React.ComponentType | null = null;
+    const fetchPage: Load = () => load().then((m) => { ready = m.default; return m; });
+    const Lazy = React.lazy(fetchPage);
+    preloads[path] = fetchPage;
+    return () => {
+        const [Page] = useState<React.ComponentType>(() => ready ?? Lazy);
+        return <Page />;
+    };
+};
+
+const Home = lazyPage('/', () => import('../pages/Home'));
+const About = lazyPage('/about', () => import('../pages/About'));
+const Contact = lazyPage('/contact', () => import('../pages/Contact'));
+const Shop = lazyPage('/shop', () => import('../pages/Shop'));
+const Checkout = lazyPage('/checkout', () => import('../pages/Checkout'));
+const PrivacyPolicy = lazyPage('/privacy-policy', () => import('../pages/PrivacyPolicy'));
+const TermsOfService = lazyPage('/terms-of-service', () => import('../pages/TermsOfService'));
 
 const pageVariants = {
   initial: { opacity: 0, y: 15, scale: 0.99 },
@@ -25,8 +40,9 @@ const springTransition = {
   mass: 1,
 };
 
-const AnimatedPage = ({ children }: { children: React.ReactNode }) => (
+const AnimatedPage = ({ children, path }: { children: React.ReactNode; path?: string }) => (
     <motion.div 
+        data-page={path}
         initial="initial" 
         animate="in" 
         exit="out" 
@@ -34,28 +50,48 @@ const AnimatedPage = ({ children }: { children: React.ReactNode }) => (
         transition={springTransition} 
         className="w-full h-full"
     >
-        <Suspense fallback={<Loader />}>
-            {children}
-        </Suspense>
+        {children}
     </motion.div>
 );
 
 const AnimatedRoutes: React.FC = () => {
     const location = useLocation();
+    const [open, setOpen] = useState(false);
 
+    // The first page waits behind the pouring soda, so its own opening is seen from the start.
+    useEffect(() => {
+        let current = true;
+        const page = preloads[window.location.pathname.replace(/(.)\/$/, '$1')];
+        playIntro(page ? page() : Promise.resolve()).then(() => current && setOpen(true));
+        return () => { current = false; };
+    }, []);
+
+    // Fetch the other pages quietly once this one is up, so moving between them never waits.
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            Object.values(preloads).forEach((page) => page().catch(() => { /* tried again on click */ }));
+        }, 4000);
+        return () => window.clearTimeout(timer);
+    }, []);
+
+    if (!open) return null;
+
+    // The loader must stay outside the fading page wrapper: inside it, it is see-through and has no height.
     return (
+        <Suspense fallback={<Loader />}>
         <AnimatePresence mode="wait">
             {/* @ts-expect-error React Router types incorrectly exclude key sometimes */}
             <Routes location={location} key={location.pathname}>
-                <Route path="/" element={<AnimatedPage><Home /></AnimatedPage>} />
+                <Route path="/" element={<AnimatedPage path="/"><Home /></AnimatedPage>} />
                 <Route path="/about" element={<AnimatedPage><About /></AnimatedPage>} />
-                <Route path="/contact" element={<AnimatedPage><Contact /></AnimatedPage>} />
+                <Route path="/contact" element={<AnimatedPage path="/contact"><Contact /></AnimatedPage>} />
                 <Route path="/shop" element={<AnimatedPage><Shop /></AnimatedPage>} />
                 <Route path="/checkout" element={<AnimatedPage><Checkout /></AnimatedPage>} />
                 <Route path="/privacy-policy" element={<AnimatedPage><PrivacyPolicy /></AnimatedPage>} />
                 <Route path="/terms-of-service" element={<AnimatedPage><TermsOfService /></AnimatedPage>} />
             </Routes>
         </AnimatePresence>
+        </Suspense>
     );
 };
 

@@ -1,153 +1,89 @@
-import React, { memo } from 'react';
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import React, { memo, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { useT } from '../context/LanguageContext';
+import { FLAVOURS, packImage } from '../data/flavours';
+import { EMAIL, MAP_LINK, PHONE, PHONE_LINK, whatsapp } from '../lib/contact';
+import { clamp, runWhileVisible, useReducedMotion } from '../lib/motion';
+import LanguageSwitch from './LanguageSwitch';
+import { scrollToY } from './SmoothScroll';
 
-// --- Constants ---
-const SOCIAL_LINKS = [
-  { icon: Instagram, href: '#' },
-  { icon: Twitter, href: '#' },
-  { icon: Facebook, href: '#' },
-  { icon: Linkedin, href: '#' },
-];
+// Flavour and size, left to right: the biggest bottle stands in the middle
+const ROW = [[2, '250ml'], [1, '750ml'], [0, '1.5L'], [3, '750ml'], [4, '250ml']] as const;
 
-const EXPLORE_LINKS = [
-  { name: 'Our Flavors', path: '/shop' },
-  { name: 'The Lab', path: '/about' },
-  { name: 'Contact Us', path: '/contact' },
-];
-
-const CONTACT_INFO = [
-  { icon: Mail, text: 'hello@jannahmarketing.lk', href: 'mailto:hello@jannahmarketing.lk' },
-  { icon: Phone, text: '077 907 7134', href: 'tel:0779077134' },
-  { icon: MapPin, text: 'B293 Boliverian Village, Sainthamaruthu', href: null },
-];
-
+/** The hero's sunrise, played backwards: the sun goes down behind the bottles as the page ends. */
+// Social links go in the "talk" column once the real profile addresses are confirmed.
 const Footer: React.FC = () => {
-  const scrollToTop = () => window.scrollTo(0, 0);
+  const t = useT();
+  const reduced = useReducedMotion();
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (reduced || !scene) return;
+    const sun = scene.querySelector<HTMLElement>('.foot-sun')!;
+    const bottles = Array.from<HTMLElement>(scene.querySelectorAll('img'));
+    return runWhileVisible(scene, (time) => {
+      const r = scene.getBoundingClientRect();
+      const p = clamp((window.innerHeight - r.top) / r.height);
+      sun.style.transform = `translate3d(-50%, ${(p - 1) * 18}%, 0)`;
+      bottles.forEach((el, i) => {
+        const far = Math.abs(i - 2);
+        const e = 1 - (1 - clamp(p * 1.5 - far * 0.16)) ** 3;
+        el.style.transform = `translate3d(0, ${(1 - e) * 80 + far * 5 + Math.sin(time * 1.1 + i) * 0.7}%, 0) rotate(${(i - 2) * 3}deg)`;
+      });
+    });
+  }, [reduced]);
 
   return (
-    <footer className="bg-brand-black text-white pt-24 pb-12 border-t border-white/5 overflow-hidden relative">
-      {/* Subtle Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 mb-24">
-          
-          {/* Brand Column */}
-          <div className="col-span-1 md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left">
-            <div className="flex items-center gap-4 mb-8">
-              <img
-                src="/Sunstar Logo.png"
-                alt="Sunstar Logo"
-                className="w-28 h-28 object-contain transition-all duration-500"
-                loading="lazy"
-              />
-              <div className="flex flex-col">
-                <h2 className="text-xl font-bold font-sans tracking-[0.2em] uppercase text-white/90 leading-none mb-1">
-                  SUNSTAR
-                </h2>
-                <span className="font-grace text-xl text-white/50">by Jannah Marketing</span>
-              </div>
-            </div>
-            
-            <p className="text-white/40 max-w-sm mb-10 font-mplus font-light text-base leading-relaxed">
-              Redefining refreshment for the modern era. Premium flavor profiles formulated for the bold, distributed nation-wide.
-            </p>
-            
-            <div className="flex space-x-4">
-              {SOCIAL_LINKS.map(({ icon: Icon, href }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:bg-white hover:text-black hover:border-white transition-all duration-300 group"
-                  aria-label="Social Link"
-                >
-                  <Icon size={16} className="group-hover:scale-110 transition-transform" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Spacer */}
-          <div className="hidden md:block md:col-span-1"></div>
-
-          {/* Explore Links */}
-          <div className="col-span-1 md:col-span-2 text-center md:text-left">
-            <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold font-sans text-white/30 mb-8 whitespace-nowrap">Corporate Links</h4>
-            <ul className="space-y-4">
-              {EXPLORE_LINKS.map((link) => (
-                <li key={link.name}>
-                  <Link 
-                    to={link.path} 
-                    className="text-white/50 font-mplus font-light text-sm hover:text-white transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Spacer */}
-          <div className="hidden md:block md:col-span-1"></div>
-
-          {/* Contact Info */}
-          <div className="col-span-1 md:col-span-3 text-center md:text-left">
-            <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold font-sans text-white/30 mb-8 whitespace-nowrap">Direct Contact</h4>
-            <ul className="space-y-5">
-              {CONTACT_INFO.map((info, index) => {
-                const IconComponent = info.icon;
-                return (
-                  <li key={index} className="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center shrink-0">
-                      <IconComponent className="w-3.5 h-3.5 text-white/40" />
-                    </div>
-                    <div className="mt-1.5 flex-1">
-                      {info.href ? (
-                        <a href={info.href} className="text-white/50 font-sans font-light text-sm hover:text-white transition-colors break-all">
-                          {info.text}
-                        </a>
-                      ) : (
-                        <span className="text-white/50 font-sans font-light text-sm leading-relaxed block">{info.text}</span>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+    <footer className="foot">
+      <div className="foot-top">
+        <p className="foot-big">{t.tagline.join(' ')}</p>
+        <div className="foot-cols">
+          <nav aria-label={t.footer.explore}>
+            <h2>{t.footer.explore}</h2>
+            <Link to="/">{t.nav.home}</Link>
+            <Link to="/shop">{t.nav.shop}</Link>
+            <Link to="/about">{t.nav.about}</Link>
+            <Link to="/contact">{t.nav.contact}</Link>
+          </nav>
+          <address>
+            <h2>{t.footer.talk}</h2>
+            <a href={PHONE_LINK}>{PHONE}</a>
+            <a href={whatsapp()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={MAP_LINK} target="_blank" rel="noopener noreferrer">{t.contact.address}</a>
+          </address>
+          <div>
+            <h2>{t.footer.language}</h2>
+            <LanguageSwitch />
+            <Link to="/contact#distributor" className="btn btn-sun">{t.nav.distributor}</Link>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Section */}
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          
-          {/* Copyright */}
-          <div className="flex flex-col md:flex-row items-center text-center md:text-left gap-2 md:gap-4">
-            <p className="text-[10px] uppercase tracking-[0.1em] font-medium font-mplus text-white/30">
-              &copy; {new Date().getFullYear()} Jannah Marketing (PVT) Ltd. All rights reserved.
-            </p>
-          </div>
-
-          {/* Development Credit */}
-          <div className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.1em] font-medium font-mplus text-white/30">
-            <span>Engineered by</span>
-            <a href="https://inzeedo.com" target="_blank" rel="noopener noreferrer" className="opacity-60 hover:opacity-100 transition-opacity">
-              <img src="/inzeedo.png" alt="Inzeedo" className="h-6 w-auto object-contain" />
-            </a>
-          </div>
-
-          {/* Policy Links */}
-          <div className="flex items-center gap-6">
-            <Link to="/privacy-policy" onClick={scrollToTop} className="text-[10px] uppercase tracking-[0.1em] font-medium font-mplus text-white/30 hover:text-white transition-colors">
-              Privacy
-            </Link>
-            <span className="w-1 h-1 rounded-full bg-white/10" />
-            <Link to="/terms-of-service" onClick={scrollToTop} className="text-[10px] uppercase tracking-[0.1em] font-medium font-mplus text-white/30 hover:text-white transition-colors">
-              Terms
-            </Link>
-          </div>
-
+      <div ref={sceneRef} className="foot-scene" aria-hidden="true">
+        <i className="foot-sun" />
+        <div className="foot-row">
+          {ROW.map(([k, size]) => <img key={k} {...packImage(FLAVOURS[k], size)} className={`foot-${parseInt(size, 10)}`} alt="" loading="lazy" />)}
         </div>
+      </div>
+
+      <div className="foot-base">
+        <div className="foot-owner">
+          <img src="/jannah_logo_hq_transparent.png" alt="" width="44" height="44" loading="lazy" />
+          <span>© {new Date().getFullYear()} Jannah Marketing (Pvt) Ltd</span>
+        </div>
+        <div className="foot-legal">
+          <Link to="/privacy-policy">{t.footer.privacy}</Link>
+          <Link to="/terms-of-service">{t.footer.terms}</Link>
+        </div>
+        <a className="foot-credit" href="https://inzeedo.lk" target="_blank" rel="noopener noreferrer" aria-label={`${t.footer.by} inzeedo.lk`}>
+          <span>{t.footer.by}</span>
+          <b aria-hidden="true">{[...'inzeedo.lk'].map((c, i) => <i key={i} style={{ '--i': i } as React.CSSProperties}>{c}</i>)}</b>
+          <ArrowUpRight size={17} strokeWidth={2.75} aria-hidden="true" />
+        </a>
+        <button type="button" className="foot-up" onClick={() => scrollToY(0)} aria-label={t.footer.top}><ArrowUp size={20} /></button>
       </div>
     </footer>
   );

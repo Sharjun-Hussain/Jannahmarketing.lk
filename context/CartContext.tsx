@@ -1,12 +1,12 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 
-export type BottleSize = '250ml' | '330ml' | '750ml' | '1050ml' | '1.5L';
+import type { PackSize } from '../data/flavours';
+
+export type BottleSize = PackSize;
 
 export const SIZE_PRICES: Record<BottleSize, number> = {
     '250ml': 80,
-    '330ml': 100,
     '750ml': 150,
-    '1050ml': 250,
     '1.5L': 300
 };
 
@@ -25,6 +25,7 @@ interface CartContextType {
     removeFromCart: (productId: string, size: BottleSize) => void;
     updateQuantity: (productId: string, size: BottleSize, delta: number) => void;
     clearCart: () => void;
+    totalItems: number;
     totalPrice: number;
     isDrawerOpen: boolean;
     setIsDrawerOpen: (isOpen: boolean) => void;
