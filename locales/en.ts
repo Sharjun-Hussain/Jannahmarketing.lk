@@ -2,26 +2,49 @@
 // Flavour names, Sunstar and Jannah Marketing stay in Latin letters everywhere, as printed on the label.
 const en = {
   meta: {
-    home: { title: 'Sunstar by Jannah Marketing | Sri Lankan soda', desc: 'Sunstar is proper soda from Sainthamaruthu, Sri Lanka. Orange, Cola, Lemon Up, Cream Soda and Nesta, by Jannah Marketing (Pvt) Ltd.' },
-    about: { title: 'Our story | Sunstar by Jannah Marketing', desc: 'Jannah Marketing (Pvt) Ltd started in Sainthamaruthu in 2023 with one goal: make a soda people actually love.' },
-    contact: { title: 'Contact and distributors | Sunstar by Jannah Marketing', desc: 'Call 077 907 7134, send a WhatsApp or write to Sunstar. Apply to become a distributor in your district.' },
-    shop: { title: 'Shop | Sunstar by Jannah Marketing', desc: 'Order Sunstar Orange, Cola, Lemon Up, Cream Soda and Nesta in every size.' },
+    home: { title: 'Sunstar soda by Jannah Marketing | Sri Lankan soft drinks', desc: 'Sunstar is proper soda from Sainthamaruthu, Sri Lanka. Orange, Cola, Lemon Up, Cream Soda and Nesta in 250ml, 750ml and 1.5L, by Jannah Marketing (Pvt) Ltd.' },
+    about: { title: 'Our story | Sunstar by Jannah Marketing', desc: 'Jannah Marketing (Pvt) Ltd started in Sainthamaruthu in 2023 with one goal: make a soda people actually love. Read how Sunstar spread across Sri Lanka.' },
+    contact: { title: 'Contact Sunstar | Jannah Marketing, Sainthamaruthu', desc: 'Call 077 907 7134, send a WhatsApp or write to Jannah Marketing in Sainthamaruthu, Sri Lanka. Questions, feedback and big orders welcome.' },
+    distributors: { title: 'Become a soft drink distributor in Sri Lanka | Sunstar', desc: 'Become a Sunstar soft drink distributor in your district. Five flavours, three bottle sizes. Send the short form or WhatsApp 077 907 7134.' },
     checkout: { title: 'Checkout | Sunstar by Jannah Marketing' },
   },
   nav: {
-    home: 'Home', about: 'About', contact: 'Contact', shop: 'Shop', distributor: 'Become a distributor',
+    home: 'Home', about: 'About', contact: 'Contact', distributor: 'Become a distributor',
     main: 'Main', open: 'Open menu', close: 'Close menu', language: 'Language', cart: (n: number) => `Open cart, ${n} items`,
   },
   tagline: ['Feel', 'the', 'fizz.'],
   hero: { text: 'Sunstar is proper soda from Sainthamaruthu, poured all over Sri Lanka.', cta: 'Meet the flavours' },
   flavours: {
-    label: 'Sunstar flavours', sizes: 'Pack sizes', jump: 'Jump to a flavour',
-    orange: { line: 'Sweet up front. Tangy right after.', blurb: 'Bright, loud and best served so cold it hurts a little.', pick: 'Orange. Obviously.' },
-    cola: { line: 'Dark, bold, fizzy to the last sip.', blurb: 'Goes with kottu, goes with cricket, goes with doing nothing at all.', pick: 'Cola. No contest.' },
-    'lemon-up': { line: 'Clear, sharp, wide awake.', blurb: 'A clean squeeze of lemon for the hottest part of the day.', pick: 'Lemon Up. Sharp choice.' },
-    'cream-soda': { line: 'Creamy, golden, just how you remember it.', blurb: 'One sip and you are ten years old again, sitting on the front step.', pick: 'Cream Soda. Always.' },
-    nesta: { line: 'Blackcurrant. Ice cold. Gone too soon.', blurb: 'Deep and fruity. Pour it over ice, then try to make it last.', pick: 'Nesta. Good taste.' },
+    label: 'Sunstar flavours', choose: 'Choose a flavour', sizes: 'Pack sizes', jump: 'Jump to a flavour',
+    orange: { line: 'Sweet up front. Tangy right after.', blurb: 'Bright, loud and best served so cold it hurts a little.', about: 'Sunstar Orange starts sweet and finishes tangy, with plenty of bubbles in between. Chill it well and open it when everyone is at the table. It is the easy choice for birthday parties, beach trips and long bus rides.', pick: 'Orange. Obviously.' },
+    cola: { line: 'Dark, bold, fizzy to the last sip.', blurb: 'Goes with kottu, goes with cricket, goes with doing nothing at all.', about: 'Sunstar Cola is dark and bold, and it keeps its fizz to the last sip. Pour it over ice next to a plate of kottu, or keep a big bottle in the fridge for match day.', pick: 'Cola. No contest.' },
+    'lemon-up': { line: 'Clear, sharp, wide awake.', blurb: 'A clean squeeze of lemon for the hottest part of the day.', about: 'Sunstar Lemon Up is clear, sharp and light. It is the one to reach for at midday, when the sun is high and nothing else will do. Serve it very cold, with a slice of lime if you have one.', pick: 'Lemon Up. Sharp choice.' },
+    'cream-soda': { line: 'Creamy, golden, just how you remember it.', blurb: 'One sip and you are ten years old again, sitting on the front step.', about: 'Sunstar Cream Soda is smooth, golden and sweet, the taste many of us grew up with. Drink it cold from the bottle, or drop in a scoop of vanilla ice cream and watch it foam.', pick: 'Cream Soda. Always.' },
+    nesta: { line: 'Blackcurrant. Ice cold. Gone too soon.', blurb: 'Deep and fruity. Pour it over ice, then try to make it last.', about: 'Sunstar Nesta is our blackcurrant soda: deep, fruity and full of colour. Pour it over a tall glass of ice, and get a second bottle, because the first one never lasts.', pick: 'Nesta. Good taste.' },
   },
+  flavourPage: {
+    add: 'Add to cart',
+    title: (n: string) => `Sunstar ${n}: sizes and prices | Sri Lankan soda`,
+    desc: (n: string, line: string) => `${line} Sunstar ${n} soda comes in 250ml, 750ml and 1.5L, from LKR 80. Order on WhatsApp or by email.`,
+    aboutTitle: (n: string) => `What is Sunstar ${n} like?`,
+    sizesTitle: 'Pick your size.',
+    uses: { '250ml': 'One for you', '750ml': 'One to share', '1.5L': 'One for the table' },
+    othersTitle: 'Try another one.',
+    see: (n: string) => `Meet ${n}`,
+  },
+  distPage: {
+    title: 'Become a Sunstar distributor.',
+    intro: 'We are looking for soft drink distributors across Sri Lanka. If you know the roads and the shops in your district, we want to hear from you.',
+    asksTitle: 'Good to know',
+    asks: [
+      { q: 'Who can apply?', a: 'People who already distribute, people who own a shop, and people who are just starting. Tell us which one is you in the form.' },
+      { q: 'What will I sell?', a: 'Five Sunstar flavours: Orange, Cola, Lemon Up, Cream Soda and Nesta. Each comes in 250ml, 750ml and 1.5L bottles.' },
+      { q: 'Which areas can I apply for?', a: 'Any of the 25 districts in Sri Lanka. Tap yours on the map, or choose it from the list.' },
+      { q: 'What happens after I apply?', a: 'We call you to talk about your area, your shops and your vehicle. Then we agree the flavours, the sizes and the first load together.' },
+      { q: 'Can I ask something first?', a: 'Of course. Call us or send a WhatsApp to 077 907 7134.' },
+    ],
+  },
+  notFound: { title: 'Nothing in this bottle.', text: 'This page does not exist, or it has moved. The cold ones are this way.' },
   fizz: { words: ['Crack.', 'Hiss.', 'Ahhh.'], note: 'The best three seconds of any hot afternoon.' },
   island: {
     steps: [
@@ -83,18 +106,12 @@ const en = {
       { title: 'Our community', text: 'Soda is for sharing. We make it for weddings, matches and front steps.' },
       { title: 'New ideas', text: 'We keep trying flavours until one surprises us.' },
     ],
-    endTitle: 'Now taste it.', shop: 'Shop the flavours',
-  },
-  shop: {
-    title: 'Fill your fridge.',
-    intro: 'Pick a flavour, pick a size, then send your order by WhatsApp or email. We confirm delivery with you.',
-    size: 'Size', add: 'Add to cart',
-    resale: 'Buying to resell?', resaleText: 'Shop orders are for homes, parties and events. For stock, talk to us about distribution.',
+    endTitle: 'Now taste it.',
   },
   cart: {
     title: 'Your cart', items: (n: number) => (n === 1 ? '1 item' : `${n} items`), close: 'Close cart',
     remove: 'Remove', less: 'One less', more: 'One more', each: 'each',
-    empty: 'Nothing cold in here yet.', emptyText: 'Add a flavour and it will show up here.', shop: 'Go to the shop',
+    empty: 'Nothing cold in here yet.', emptyText: 'Add a flavour and it will show up here.',
     total: 'Total', delivery: 'We confirm delivery with you after you order.', checkout: 'Checkout',
   },
   checkout: {
@@ -105,7 +122,7 @@ const en = {
     terms: 'By ordering, you agree to our', and: 'and',
   },
   footer: {
-    explore: 'Explore', talk: 'Talk to us', language: 'Language', privacy: 'Privacy', terms: 'Terms', by: 'Built by', top: 'Back to top',
+    flavours: 'Flavours', explore: 'Explore', talk: 'Talk to us', language: 'Language', privacy: 'Privacy', terms: 'Terms', by: 'Built by', top: 'Back to top',
   },
   districts: {
     ampara: 'Ampara', anuradhapura: 'Anuradhapura', badulla: 'Badulla', batticaloa: 'Batticaloa', colombo: 'Colombo',

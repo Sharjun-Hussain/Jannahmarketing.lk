@@ -1,9 +1,9 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/Seo';
 
 const PrivacyPolicy: React.FC = () => {
     const sectionRef = useRef<HTMLDivElement>(null);
-    const [visible, setVisible] = useState(false);
+    const [visible, setVisible] = useState(typeof window === 'undefined');
 
     useEffect(() => {
         const el = sectionRef.current;
@@ -18,12 +18,7 @@ const PrivacyPolicy: React.FC = () => {
 
     return (
         <div className="page legal" lang="en">
-            <Helmet>
-                <title>Privacy Policy - Jannah Marketing</title>
-                <meta name="description" content="Sunstar Privacy Policy - Learn how we collect, use, and protect your personal information." />
-                <meta name="robots" content="noindex" />
-                <link rel="canonical" href="https://jannahmarketing.lk/privacy-policy" />
-            </Helmet>
+            <Seo title="Privacy Policy | Sunstar" desc="Sunstar Privacy Policy - Learn how we collect, use, and protect your personal information." path="/privacy-policy" hidden />
             <div className="container mx-auto px-6 max-w-4xl">
                 <div
                     ref={sectionRef}

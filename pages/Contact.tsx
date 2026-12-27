@@ -3,6 +3,7 @@ import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import Distributor from '../components/distributor/Distributor';
 import { useT } from '../context/LanguageContext';
+import { organisation } from '../lib/site';
 import { EMAIL, MAP_EMBED, MAP_LINK, PHONE, PHONE_LINK, sendMail, whatsapp } from '../lib/contact';
 
 // Subjects the team already receives by email
@@ -40,7 +41,7 @@ const Contact: React.FC = () => {
 
   return (
     <div className="page">
-      <Seo title={t.meta.contact.title} desc={t.meta.contact.desc} path="/contact" />
+      <Seo title={t.meta.contact.title} desc={t.meta.contact.desc} path="/contact" data={organisation} />
       <PageHero flavour="lemon-up" title={c.title} intro={c.intro}>
         <div className="hero-actions">
           <a className="btn btn-green" href={PHONE_LINK}>{PHONE}</a>

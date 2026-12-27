@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Loader from './Loader';
 import { playIntro } from '../lib/intro';
+import { splitPath } from '../lib/lang';
 
 type Load = () => Promise<{ default: React.ComponentType }>;
 const preloads: Record<string, Load> = {};
@@ -22,7 +23,9 @@ const lazyPage = (path: string, load: Load) => {
 const Home = lazyPage('/', () => import('../pages/Home'));
 const About = lazyPage('/about', () => import('../pages/About'));
 const Contact = lazyPage('/contact', () => import('../pages/Contact'));
-const Shop = lazyPage('/shop', () => import('../pages/Shop'));
+const Flavour = lazyPage('/flavours', () => import('../pages/Flavour'));
+const Distributors = lazyPage('/distributors', () => import('../pages/Distributors'));
+const NotFound = lazyPage('/404', () => import('../pages/NotFound'));
 const Checkout = lazyPage('/checkout', () => import('../pages/Checkout'));
 const PrivacyPolicy = lazyPage('/privacy-policy', () => import('../pages/PrivacyPolicy'));
 const TermsOfService = lazyPage('/terms-of-service', () => import('../pages/TermsOfService'));
@@ -55,14 +58,17 @@ const AnimatedPage = ({ children, path }: { children: React.ReactNode; path?: st
 );
 
 const AnimatedRoutes: React.FC = () => {
-    const location = useLocation();
+    const address = useLocation();
+    // Routes are written once; the language in front (/si, /ta) is taken off first
+    const location = { ...address, pathname: splitPath(address.pathname).path };
     const [open, setOpen] = useState(false);
 
     // The first page waits behind the pouring soda, so its own opening is seen from the start.
     useEffect(() => {
         let current = true;
-        const page = preloads[window.location.pathname.replace(/(.)\/$/, '$1')];
-        playIntro(page ? page() : Promise.resolve()).then(() => current && setOpen(true));
+        const { path } = splitPath(window.location.pathname);
+        const page = preloads[path.startsWith('/flavours/') ? '/flavours' : path] ?? preloads['/404'];
+        playIntro(page()).then(() => current && setOpen(true));
         return () => { current = false; };
     }, []);
 
@@ -85,7 +91,9 @@ const AnimatedRoutes: React.FC = () => {
                 <Route path="/" element={<AnimatedPage path="/"><Home /></AnimatedPage>} />
                 <Route path="/about" element={<AnimatedPage><About /></AnimatedPage>} />
                 <Route path="/contact" element={<AnimatedPage path="/contact"><Contact /></AnimatedPage>} />
-                <Route path="/shop" element={<AnimatedPage><Shop /></AnimatedPage>} />
+                <Route path="/flavours/:id" element={<AnimatedPage path={location.pathname}><Flavour /></AnimatedPage>} />
+                <Route path="/distributors" element={<AnimatedPage path="/distributors"><Distributors /></AnimatedPage>} />
+                <Route path="*" element={<AnimatedPage><NotFound /></AnimatedPage>} />
                 <Route path="/checkout" element={<AnimatedPage><Checkout /></AnimatedPage>} />
                 <Route path="/privacy-policy" element={<AnimatedPage><PrivacyPolicy /></AnimatedPage>} />
                 <Route path="/terms-of-service" element={<AnimatedPage><TermsOfService /></AnimatedPage>} />

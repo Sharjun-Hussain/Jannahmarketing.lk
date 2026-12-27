@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { useCart } from '../context/CartContext';
+import { splitPath } from '../lib/lang';
 import { useReducedMotion } from '../lib/motion';
 
 let lenis: Lenis | null = null;
@@ -26,7 +27,9 @@ const jumpTo = (y: number) => {
 };
 
 const SmoothScroll = () => {
-  const { pathname, hash, key } = useLocation();
+  const { pathname: address, hash, key } = useLocation();
+  const { lang, path: pathname } = splitPath(address);
+  const lastLang = useRef(lang);
   const { isDrawerOpen } = useCart();
   const reduced = useReducedMotion();
 
@@ -41,11 +44,16 @@ const SmoothScroll = () => {
   }, [reduced]);
 
   useEffect(() => {
+    // Same page in another language: stay where the reader is
+    if (lastLang.current !== lang) {
+      lastLang.current = lang;
+      return;
+    }
     if (!hash) {
       jumpTo(0);
       return;
     }
-    // Links like /contact#distributor: glide if it is on this page, otherwise wait for the new page.
+    // Links like /distributors#distributor: glide if it is on this page, otherwise wait for the new page.
     const find = () => document.querySelector(`[data-page="${pathname}"] ${hash}`);
     const topOf = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
     const here = find();
@@ -75,7 +83,7 @@ const SmoothScroll = () => {
       window.removeEventListener('touchstart', stop);
       window.removeEventListener('keydown', stop);
     };
-  }, [pathname, hash, key]);
+  }, [pathname, lang, hash, key]);
 
   useEffect(() => setScrollLocked(isDrawerOpen), [isDrawerOpen]);
 

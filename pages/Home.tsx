@@ -6,12 +6,13 @@ import IslandStory from '../components/home/IslandStory';
 import LineUp from '../components/home/LineUp';
 import Distributor from '../components/distributor/Distributor';
 import { useT } from '../context/LanguageContext';
+import { organisation } from '../lib/site';
 
 const Home: React.FC = () => {
   const { meta } = useT();
   return (
     <div className="page home">
-      <Seo title={meta.home.title} desc={meta.home.desc} path="/" />
+      <Seo title={meta.home.title} desc={meta.home.desc} path="/" data={organisation} />
       <FlavourJourney />
       <FizzMoment />
       <IslandStory />

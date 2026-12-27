@@ -1,9 +1,9 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/Seo';
 
 const TermsOfService: React.FC = () => {
     const sectionRef = useRef<HTMLDivElement>(null);
-    const [visible, setVisible] = useState(false);
+    const [visible, setVisible] = useState(typeof window === 'undefined');
 
     useEffect(() => {
         const el = sectionRef.current;
@@ -18,12 +18,7 @@ const TermsOfService: React.FC = () => {
 
     return (
         <div className="page legal" lang="en">
-            <Helmet>
-                <title>Terms of Service - Jannah Marketing</title>
-                <meta name="description" content="Sunstar Terms of Service - Read our terms and conditions for using our website and purchasing our products." />
-                <meta name="robots" content="noindex" />
-                <link rel="canonical" href="https://jannahmarketing.lk/terms-of-service" />
-            </Helmet>
+            <Seo title="Terms of Service | Sunstar" desc="Sunstar Terms of Service - Read our terms and conditions for using our website and purchasing our products." path="/terms-of-service" hidden />
             <div className="container mx-auto px-6 max-w-4xl">
                 <div
                     ref={sectionRef}

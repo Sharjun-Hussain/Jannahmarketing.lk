@@ -55,7 +55,7 @@ const HeroTitle = () => {
   return (
     <h1 className="hero-title" aria-label={`Sunstar. ${tagline.join(' ')}`}>
       {tagline.map((w, i) => (
-        <span key={i} className="hero-word" aria-hidden="true"><span style={{ animationDelay: `${0.35 + i * 0.12}s` }}>{w}</span></span>
+        <React.Fragment key={i}><span className="hero-word" aria-hidden="true"><span style={{ animationDelay: `${0.35 + i * 0.12}s` }}>{w}</span></span>{' '}</React.Fragment>
       ))}
     </h1>
   );

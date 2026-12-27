@@ -1,11 +1,13 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { setScrollLocked } from './SmoothScroll';
 import { useT } from '../context/LanguageContext';
 import { EMAIL, PHONE, PHONE_LINK } from '../lib/contact';
 import LanguageSwitch from './LanguageSwitch';
+import Link from './LangLink';
+import { splitPath } from '../lib/lang';
 import mark from '../assets/sunstar-mark.webp';
 
 const Navbar: React.FC = () => {
@@ -19,7 +21,7 @@ const Navbar: React.FC = () => {
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const { pathname } = useLocation();
+  const pathname = splitPath(useLocation().pathname).path;
   const { totalItems, setIsDrawerOpen } = useCart();
 
   // Step out of the way while reading down, come back on the way up
@@ -83,7 +85,7 @@ const Navbar: React.FC = () => {
           ))}
         </nav>
         <div className="menu-foot">
-          <Link to="/contact#distributor" className="btn btn-ink" onClick={() => setOpen(false)}>{nav.distributor}</Link>
+          <Link to="/distributors" className="btn btn-ink" onClick={() => setOpen(false)}>{nav.distributor}</Link>
           <p><a href={PHONE_LINK}>{PHONE}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
         </div>
       </div>

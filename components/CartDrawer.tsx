@@ -2,7 +2,8 @@ import React, { memo, useEffect, useRef } from 'react';
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useCart, type CartItem } from '../context/CartContext';
-import { useT } from '../context/LanguageContext';
+import { useLanguage, useT } from '../context/LanguageContext';
+import { withLang } from '../lib/lang';
 import { FLAVOURS, packImage } from '../data/flavours';
 
 /** Saved carts keep old image addresses, so look the bottle up by product first. */
@@ -34,7 +35,7 @@ export const CartLine: React.FC<{ item: CartItem }> = ({ item }) => {
 
 const CartDrawer: React.FC = () => {
   const { cart, totalPrice, totalItems, isDrawerOpen, setIsDrawerOpen } = useCart();
-  const { cart: t } = useT();
+  const { lang, t: { cart: t, flavours } } = useLanguage();
   const navigate = useNavigate();
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -54,7 +55,7 @@ const CartDrawer: React.FC = () => {
 
   const go = (to: string) => {
     setIsDrawerOpen(false);
-    navigate(to);
+    navigate(withLang(lang, to));
   };
 
   return (
@@ -85,7 +86,7 @@ const CartDrawer: React.FC = () => {
             <img src={FLAVOURS[0].bottle} alt="" />
             <h3>{t.empty}</h3>
             <p>{t.emptyText}</p>
-            <button type="button" className="btn btn-ink" onClick={() => go('/shop')}>{t.shop}</button>
+            <button type="button" className="btn btn-ink" onClick={() => go('/#flavours')}>{flavours.choose}</button>
           </div>
         )}
       </div>

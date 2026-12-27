@@ -1,8 +1,8 @@
 {
-    "rewrites": [
-        {
-            "source": "/(.*)",
-            "destination": "/index.html"
-        }
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+        { "source": "/shop", "destination": "/#flavours", "permanent": true },
+        { "source": "/:lang(si|ta)/shop", "destination": "/:lang#flavours", "permanent": true }
     ]
 }

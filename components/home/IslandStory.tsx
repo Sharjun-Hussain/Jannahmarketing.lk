@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../LangLink';
 import SriLanka from '@svg-maps/sri-lanka';
 import { useT } from '../../context/LanguageContext';
 import { range, runWhileVisible, stickyProgress, useReducedMotion } from '../../lib/motion';

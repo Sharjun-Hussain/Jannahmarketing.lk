@@ -2,6 +2,7 @@
 export const PHONE = '077 907 7134';
 export const PHONE_LINK = 'tel:+94779077134';
 export const EMAIL = 'hello@jannahmarketing.lk';
+export const FACEBOOK = 'https://www.facebook.com/jannahMarketing/';
 export const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=Sainthamaruthu%2C%20Sri%20Lanka';
 export const MAP_EMBED = 'https://www.google.com/maps?q=Sainthamaruthu%2C%20Sri%20Lanka&z=14&output=embed';
 

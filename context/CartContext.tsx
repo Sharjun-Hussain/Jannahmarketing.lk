@@ -1,14 +1,9 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 
 import type { PackSize } from '../data/flavours';
+import { SIZE_PRICES } from '../data/prices';
 
 export type BottleSize = PackSize;
-
-export const SIZE_PRICES: Record<BottleSize, number> = {
-    '250ml': 80,
-    '750ml': 150,
-    '1.5L': 300
-};
 
 export interface CartItem {
     productId: string;
@@ -35,6 +30,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [cart, setCart] = useState<CartItem[]>(() => {
+        if (typeof localStorage === 'undefined') return []; // writing pages at build time
         const saved = localStorage.getItem('cart');
         return saved ? JSON.parse(saved) : [];
     });
