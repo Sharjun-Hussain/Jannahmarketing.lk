@@ -53,7 +53,7 @@ const Checkout: React.FC = () => {
         <img src={FLAVOURS[0].bottle} alt="" />
         <h1>{t.cart.empty}</h1>
         <p>{t.cart.emptyText}</p>
-        <Link to="/shop" className="btn btn-ink">{t.cart.shop}</Link>
+        <Link to="/#flavours" className="btn btn-ink">{t.flavours.choose}</Link>
       </div>
     );
   }
@@ -61,7 +61,7 @@ const Checkout: React.FC = () => {
   return (
     <div className="page checkout">
       <Seo title={t.meta.checkout.title} path="/checkout" hidden />
-      <Link to="/shop" className="checkout-back">← {c.back}</Link>
+      <Link to="/#flavours" className="checkout-back">← {c.back}</Link>
       <h1>{c.title}</h1>
       <div className="checkout-grid">
         <section>

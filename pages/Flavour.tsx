@@ -26,7 +26,7 @@ const FlavourPage: React.FC<{ id?: string }> = ({ id }) => {
   const desc = p.desc(name, line);
   return (
     <div className="page flavour" style={{ '--bg': f.bg, '--ink': f.ink, '--title': f.title, '--splat': f.splat } as React.CSSProperties}>
-      <Seo title={p.title(name)} desc={desc} path={`/flavours/${f.id}`} image={f.id} data={productData(f, lang, desc, t.nav.shop)} />
+      <Seo title={p.title(name)} desc={desc} path={`/flavours/${f.id}`} image={f.id} data={productData(f, lang, desc, t.nav.home)} />
       <PageHero flavour={f.id} title={name} intro={line}>
         <div className="hero-actions">
           <a className="btn fl-btn" href="#sizes">{p.sizesTitle}</a>
@@ -48,7 +48,7 @@ const FlavourPage: React.FC<{ id?: string }> = ({ id }) => {
               <h3>{s}</h3>
               <p>{p.uses[s]}</p>
               <strong>LKR {SIZE_PRICES[s]}</strong>
-              <button type="button" className="btn fl-btn" onClick={() => addToCart({ id: f.sku, name: productName(f), image: packImage(f, s).src }, s)} aria-label={`${t.shop.add}: ${productName(f)}, ${s}`}>{t.shop.add}</button>
+              <button type="button" className="btn fl-btn" onClick={() => addToCart({ id: f.sku, name: productName(f), image: packImage(f, s).src }, s)} aria-label={`${p.add}: ${productName(f)}, ${s}`}>{p.add}</button>
             </li>
           ))}
         </ul>

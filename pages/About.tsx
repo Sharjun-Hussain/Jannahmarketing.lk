@@ -87,7 +87,7 @@ const About: React.FC = () => {
       <section className="about-end">
         <h2>{a.endTitle}</h2>
         <div className="hero-actions">
-          <Link to="/shop" className="btn btn-ink">{a.shop}</Link>
+          <Link to="/#flavours" className="btn btn-ink">{t.flavours.choose}</Link>
           <Link to="/distributors" className="btn btn-cream">{t.nav.distributor}</Link>
         </div>
       </section>

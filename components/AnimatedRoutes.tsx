@@ -23,7 +23,6 @@ const lazyPage = (path: string, load: Load) => {
 const Home = lazyPage('/', () => import('../pages/Home'));
 const About = lazyPage('/about', () => import('../pages/About'));
 const Contact = lazyPage('/contact', () => import('../pages/Contact'));
-const Shop = lazyPage('/shop', () => import('../pages/Shop'));
 const Flavour = lazyPage('/flavours', () => import('../pages/Flavour'));
 const Distributors = lazyPage('/distributors', () => import('../pages/Distributors'));
 const NotFound = lazyPage('/404', () => import('../pages/NotFound'));
@@ -92,7 +91,6 @@ const AnimatedRoutes: React.FC = () => {
                 <Route path="/" element={<AnimatedPage path="/"><Home /></AnimatedPage>} />
                 <Route path="/about" element={<AnimatedPage><About /></AnimatedPage>} />
                 <Route path="/contact" element={<AnimatedPage path="/contact"><Contact /></AnimatedPage>} />
-                <Route path="/shop" element={<AnimatedPage><Shop /></AnimatedPage>} />
                 <Route path="/flavours/:id" element={<AnimatedPage path={location.pathname}><Flavour /></AnimatedPage>} />
                 <Route path="/distributors" element={<AnimatedPage path="/distributors"><Distributors /></AnimatedPage>} />
                 <Route path="*" element={<AnimatedPage><NotFound /></AnimatedPage>} />

@@ -6,7 +6,7 @@ import { range, runWhileVisible, useReducedMotion } from '../../lib/motion';
 
 const LineUp: React.FC = () => {
   const reduced = useReducedMotion();
-  const { lineup, flavours, flavourPage, about } = useT();
+  const { lineup, flavours, flavourPage } = useT();
   const [pick, setPick] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const flavour = pick === null ? null : FLAVOURS[pick];
@@ -28,6 +28,7 @@ const LineUp: React.FC = () => {
   return (
     <section
       ref={sectionRef}
+      id="flavours"
       className="lineup"
       style={{ '--bg': flavour?.bg ?? '#FFC21A', '--ink': flavour?.ink ?? '#2B1B6B' } as React.CSSProperties}
     >
@@ -47,7 +48,8 @@ const LineUp: React.FC = () => {
           </div>
         ))}
       </div>
-      <Link className="btn lineup-go" to={flavour ? `/flavours/${flavour.id}` : '/shop'}>{flavour ? flavourPage.see(flavour.name.join(' ')) : about.shop}</Link>
+      {/* Keeps its place while hidden, so picking a bottle doesn't move the page */}
+      <Link className="btn lineup-go" style={{ visibility: flavour ? 'visible' : 'hidden' }} to={`/flavours/${(flavour ?? FLAVOURS[0]).id}`}>{flavourPage.see((flavour ?? FLAVOURS[0]).name.join(' '))}</Link>
     </section>
   );
 };

@@ -35,7 +35,7 @@ export const CartLine: React.FC<{ item: CartItem }> = ({ item }) => {
 
 const CartDrawer: React.FC = () => {
   const { cart, totalPrice, totalItems, isDrawerOpen, setIsDrawerOpen } = useCart();
-  const { lang, t: { cart: t } } = useLanguage();
+  const { lang, t: { cart: t, flavours } } = useLanguage();
   const navigate = useNavigate();
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -86,7 +86,7 @@ const CartDrawer: React.FC = () => {
             <img src={FLAVOURS[0].bottle} alt="" />
             <h3>{t.empty}</h3>
             <p>{t.emptyText}</p>
-            <button type="button" className="btn btn-ink" onClick={() => go('/shop')}>{t.shop}</button>
+            <button type="button" className="btn btn-ink" onClick={() => go('/#flavours')}>{flavours.choose}</button>
           </div>
         )}
       </div>

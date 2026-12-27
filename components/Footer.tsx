@@ -42,7 +42,6 @@ const Footer: React.FC = () => {
           <nav aria-label={t.footer.explore}>
             <h2>{t.footer.explore}</h2>
             <Link to="/">{t.nav.home}</Link>
-            <Link to="/shop">{t.nav.shop}</Link>
             <Link to="/about">{t.nav.about}</Link>
             <Link to="/contact">{t.nav.contact}</Link>
           </nav>

@@ -14,7 +14,6 @@ const Navbar: React.FC = () => {
   const { nav } = useT();
   const links = [
     { name: nav.home, to: '/' },
-    { name: nav.shop, to: '/shop' },
     { name: nav.about, to: '/about' },
     { name: nav.contact, to: '/contact' },
   ];

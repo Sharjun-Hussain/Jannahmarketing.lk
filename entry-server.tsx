@@ -13,7 +13,6 @@ import { FLAVOURS } from './data/flavours';
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import Shop from './pages/Shop';
 import FlavourPage from './pages/Flavour';
 import Distributors from './pages/Distributors';
 import Checkout from './pages/Checkout';
@@ -28,7 +27,6 @@ const PAGES: Record<string, React.ReactNode> = {
   '/': <Home />,
   '/about': <About />,
   '/contact': <Contact />,
-  '/shop': <Shop />,
   '/distributors': <Distributors />,
   '/checkout': <Checkout />,
   '/privacy-policy': <PrivacyPolicy />,

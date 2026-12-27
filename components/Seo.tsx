@@ -9,7 +9,7 @@ const LOCALE = { en: 'en_US', si: 'si_LK', ta: 'ta_LK' } as const;
 interface Props {
   title: string;
   desc?: string;
-  /** Address without the language, e.g. /shop */
+  /** Address without the language, e.g. /about */
   path: string;
   /** Picture shown when the link is shared, from public/og */
   image?: string;

@@ -9,7 +9,7 @@ export const SITE = 'https://www.jannahmarketing.lk';
 export const pageUrl = (lang: Lang, path: string) => SITE + withLang(lang, path);
 
 /** Every address search engines should know about */
-export const PUBLIC_PATHS = ['/', '/shop', ...FLAVOURS.map((f) => `/flavours/${f.id}`), '/distributors', '/about', '/contact'];
+export const PUBLIC_PATHS = ['/', ...FLAVOURS.map((f) => `/flavours/${f.id}`), '/distributors', '/about', '/contact'];
 /** Real pages, but not for search results */
 export const HIDDEN_PATHS = ['/checkout', '/privacy-policy', '/terms-of-service'];
 
@@ -37,7 +37,7 @@ export const organisation = {
   ],
 };
 
-export const productData = (f: Flavour, lang: Lang, description: string, shopName: string) => {
+export const productData = (f: Flavour, lang: Lang, description: string, homeName: string) => {
   const url = pageUrl(lang, `/flavours/${f.id}`);
   return {
     '@context': 'https://schema.org',
@@ -56,7 +56,7 @@ export const productData = (f: Flavour, lang: Lang, description: string, shopNam
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: shopName, item: pageUrl(lang, '/shop') },
+          { '@type': 'ListItem', position: 1, name: homeName, item: pageUrl(lang, '/') },
           { '@type': 'ListItem', position: 2, name: f.name.join(' '), item: url },
         ],
       },
