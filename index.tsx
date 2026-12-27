@@ -9,6 +9,9 @@ if (!rootElement) {
 }
 
 import { HelmetProvider } from 'react-helmet-async';
+import { enterLang } from './lib/lang';
+
+enterLang();
 
 // A refresh starts at the top, instead of the browser jumping down before the page is there
 window.history.scrollRestoration = 'manual';

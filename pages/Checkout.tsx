@@ -1,5 +1,5 @@
 import React, { memo, useId, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/LangLink';
 import Seo from '../components/Seo';
 import { CartLine } from '../components/CartDrawer';
 import { useCart } from '../context/CartContext';
@@ -49,7 +49,7 @@ const Checkout: React.FC = () => {
   if (cart.length === 0) {
     return (
       <div className="page checkout checkout-empty">
-        <Seo title={t.meta.checkout.title} path="/checkout" />
+        <Seo title={t.meta.checkout.title} path="/checkout" hidden />
         <img src={FLAVOURS[0].bottle} alt="" />
         <h1>{t.cart.empty}</h1>
         <p>{t.cart.emptyText}</p>
@@ -60,7 +60,7 @@ const Checkout: React.FC = () => {
 
   return (
     <div className="page checkout">
-      <Seo title={t.meta.checkout.title} path="/checkout" />
+      <Seo title={t.meta.checkout.title} path="/checkout" hidden />
       <Link to="/shop" className="checkout-back">← {c.back}</Link>
       <h1>{c.title}</h1>
       <div className="checkout-grid">

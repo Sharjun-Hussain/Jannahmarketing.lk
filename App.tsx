@@ -6,28 +6,29 @@ import Footer from './components/Footer';
 import SmoothScroll from './components/SmoothScroll';
 import CartDrawer from './components/CartDrawer';
 import { CartProvider } from './context/CartContext';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, type Words } from './context/LanguageContext';
 
 import AnimatedRoutes from './components/AnimatedRoutes';
 
-const App: React.FC = () => {
-    return (
-        <LanguageProvider>
+/** Everything around the page. The build uses it too, to write each page as plain HTML (entry-server.tsx). */
+export const Shell: React.FC<{ children: React.ReactNode; words?: Words }> = ({ children, words }) => (
+    <LanguageProvider words={words}>
         <CartProvider>
-            <Router>
-                <SmoothScroll />
-                <div className="app min-h-screen flex flex-col overflow-x-clip">
-                    <Navbar />
-                    <CartDrawer />
-                    <main className="grow relative min-h-svh">
-                        <AnimatedRoutes />
-                    </main>
-                    <Footer />
-                </div>
-            </Router>
+            <SmoothScroll />
+            <div className="app min-h-screen flex flex-col overflow-x-clip">
+                <Navbar />
+                <CartDrawer />
+                <main className="grow relative min-h-svh">{children}</main>
+                <Footer />
+            </div>
         </CartProvider>
-        </LanguageProvider>
-    );
-};
+    </LanguageProvider>
+);
+
+const App: React.FC = () => (
+    <Router>
+        <Shell><AnimatedRoutes /></Shell>
+    </Router>
+);
 
 export default App;

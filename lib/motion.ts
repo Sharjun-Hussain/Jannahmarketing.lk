@@ -14,8 +14,9 @@ export const stickyProgress = (el: HTMLElement) => {
 
 const query = '(prefers-reduced-motion: reduce)';
 
+/** True while pages are written at build time, so the plain HTML holds the still version */
 export function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia(query).matches);
+  const [reduced, setReduced] = useState(() => typeof window === 'undefined' || window.matchMedia(query).matches);
   useEffect(() => {
     const mq = window.matchMedia(query);
     const onChange = () => setReduced(mq.matches);

@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Link from '../LangLink';
 import { useT } from '../../context/LanguageContext';
 import { FLAVOURS, BOTTLE_HEIGHT } from '../../data/flavours';
 import { range, runWhileVisible, useReducedMotion } from '../../lib/motion';
 
 const LineUp: React.FC = () => {
   const reduced = useReducedMotion();
-  const { lineup, flavours } = useT();
+  const { lineup, flavours, flavourPage, about } = useT();
   const [pick, setPick] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const flavour = pick === null ? null : FLAVOURS[pick];
@@ -46,6 +47,7 @@ const LineUp: React.FC = () => {
           </div>
         ))}
       </div>
+      <Link className="btn lineup-go" to={flavour ? `/flavours/${flavour.id}` : '/shop'}>{flavour ? flavourPage.see(flavour.name.join(' ')) : about.shop}</Link>
     </section>
   );
 };

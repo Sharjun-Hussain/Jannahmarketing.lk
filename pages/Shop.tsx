@@ -1,9 +1,10 @@
 import React, { memo, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/LangLink';
 import Seo from '../components/Seo';
-import { SIZE_PRICES, useCart, type BottleSize } from '../context/CartContext';
+import { useCart, type BottleSize } from '../context/CartContext';
 import { useT } from '../context/LanguageContext';
 import { FLAVOURS, PACK_SCALE, SIZES, packImage, productName, type Flavour } from '../data/flavours';
+import { SIZE_PRICES } from '../data/prices';
 import { splatPath } from '../lib/splat';
 
 const Product: React.FC<{ flavour: Flavour; index: number }> = ({ flavour: f, index }) => {
@@ -21,7 +22,7 @@ const Product: React.FC<{ flavour: Flavour; index: number }> = ({ flavour: f, in
         ))}
       </div>
       <div className="product-info">
-        <h2>{f.name.join(' ')}</h2>
+        <h2><Link to={`/flavours/${f.id}`}>{f.name.join(' ')}</Link></h2>
         <p>{flavours[f.id].line}</p>
         <fieldset>
           <legend className="sr-only">{shop.size}</legend>
@@ -57,7 +58,7 @@ const Shop: React.FC = () => {
           <h2>{t.shop.resale}</h2>
           <p>{t.shop.resaleText}</p>
         </div>
-        <Link to="/contact#distributor" className="btn btn-ink">{t.nav.distributor}</Link>
+        <Link to="/distributors" className="btn btn-ink">{t.nav.distributor}</Link>
       </section>
     </div>
   );

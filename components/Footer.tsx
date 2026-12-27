@@ -1,18 +1,17 @@
 import React, { memo, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { useT } from '../context/LanguageContext';
 import { FLAVOURS, packImage } from '../data/flavours';
-import { EMAIL, MAP_LINK, PHONE, PHONE_LINK, whatsapp } from '../lib/contact';
+import { EMAIL, FACEBOOK, MAP_LINK, PHONE, PHONE_LINK, whatsapp } from '../lib/contact';
 import { clamp, runWhileVisible, useReducedMotion } from '../lib/motion';
 import LanguageSwitch from './LanguageSwitch';
+import Link from './LangLink';
 import { scrollToY } from './SmoothScroll';
 
 // Flavour and size, left to right: the biggest bottle stands in the middle
 const ROW = [[2, '250ml'], [1, '750ml'], [0, '1.5L'], [3, '750ml'], [4, '250ml']] as const;
 
 /** The hero's sunrise, played backwards: the sun goes down behind the bottles as the page ends. */
-// Social links go in the "talk" column once the real profile addresses are confirmed.
 const Footer: React.FC = () => {
   const t = useT();
   const reduced = useReducedMotion();
@@ -47,17 +46,22 @@ const Footer: React.FC = () => {
             <Link to="/about">{t.nav.about}</Link>
             <Link to="/contact">{t.nav.contact}</Link>
           </nav>
+          <nav aria-label={t.flavours.label}>
+            <h2>{t.footer.flavours}</h2>
+            {FLAVOURS.map((f) => <Link key={f.id} to={`/flavours/${f.id}`}>{f.name.join(' ')}</Link>)}
+          </nav>
           <address>
             <h2>{t.footer.talk}</h2>
             <a href={PHONE_LINK}>{PHONE}</a>
             <a href={whatsapp()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={FACEBOOK} target="_blank" rel="noopener noreferrer">Facebook</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <a href={MAP_LINK} target="_blank" rel="noopener noreferrer">{t.contact.address}</a>
           </address>
           <div>
             <h2>{t.footer.language}</h2>
             <LanguageSwitch />
-            <Link to="/contact#distributor" className="btn btn-sun">{t.nav.distributor}</Link>
+            <Link to="/distributors" className="btn btn-sun">{t.nav.distributor}</Link>
           </div>
         </div>
       </div>
@@ -71,7 +75,7 @@ const Footer: React.FC = () => {
 
       <div className="foot-base">
         <div className="foot-owner">
-          <img src="/jannah_logo_hq_transparent.png" alt="" width="44" height="44" loading="lazy" />
+          <img src="/jannah-logo.webp" alt="" width="44" height="44" loading="lazy" />
           <span>© {new Date().getFullYear()} Jannah Marketing (Pvt) Ltd</span>
         </div>
         <div className="foot-legal">

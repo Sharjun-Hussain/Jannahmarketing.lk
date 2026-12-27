@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/LangLink';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import { useT } from '../context/LanguageContext';
@@ -88,7 +88,7 @@ const About: React.FC = () => {
         <h2>{a.endTitle}</h2>
         <div className="hero-actions">
           <Link to="/shop" className="btn btn-ink">{a.shop}</Link>
-          <Link to="/contact#distributor" className="btn btn-cream">{t.nav.distributor}</Link>
+          <Link to="/distributors" className="btn btn-cream">{t.nav.distributor}</Link>
         </div>
       </section>
     </div>
